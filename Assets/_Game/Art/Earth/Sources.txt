@@ -1,0 +1,17 @@
+Данные глобуса
+
+Рельеф суши и дна океана — NOAA National Geophysical Data Center, ETOPO1 Ice Surface. Версия Ice Surface включает верхнюю поверхность ледовых щитов Антарктиды и Гренландии. Из исходной сетки взят каждый десятый узел по широте и долготе. Шаг полученной карты — 10 угловых минут. Отметки хранятся в метрах относительно уровня моря.
+Amante, C. and B. W. Eakins (2009), ETOPO1 1 Arc-Minute Global Relief Model.
+https://doi.org/10.7289/V5C8276M
+https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.html
+https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B0:10:10800%5D%5B0:10:21590%5D
+
+Геоид — модель EGM96 Национального агентства геопространственной разведки США (NGA), сетка 15 угловых минут из пакета PROJ datumgrid 1.8, файл egm96_15.gtx. Поправки высоты к эллипсоиду WGS84 перенесены с округлением до сантиметра. Данные EGM96 находятся в общественном достоянии.
+https://github.com/OSGeo/PROJ-data/blob/master/us_nga/us_nga_README.txt
+https://download.osgeo.org/proj/proj-datumgrid-1.8.zip
+
+Цвет поверхности — Reto Stöckli / NASA Earth Observatory, Blue Marble: Next Generation, август 2004 года, вариант с рельефом суши и морского дна. Глобальная прямоугольная карта уменьшена с 21600 × 10800 до 8192 × 4096 пикселей.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/august/world.topo.bathy.200408.3x21600x10800.jpg
+
+Файл Earth.earthgrid содержит обе сетки высот. В его Inspector параметр Relief Exaggeration управляет вертикальным масштабом рельефа. Значение 1 соответствует естественным пропорциям, 10 используется в стартовой сцене. Include Ocean Floor показывает рельеф дна. При выключенной опции отрицательные отметки поднимаются до геоида, в том числе во впадинах суши. Глубины океана передаются цветом на текстуре NASA.

@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: bcd24e4f09a840ccad355b1a75d9dbe9
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData:
+  assetBundleName:
+  assetBundleVariant:
+  script: {fileID: 11500000, guid: 97f64fbd6eda4893a578aa525315f62c, type: 3}
+  longitudeSegments: 1440
+  reliefExaggeration: 10
+  includeOceanFloor: 0
