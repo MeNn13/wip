@@ -1,0 +1,135 @@
+{
+  "bytes": 459221958,
+  "raw_bytes": 16039785600,
+  "sha256": "9bec246aba899e6319dc31d03272b81ec402b083ad865fa51122495645d65bff",
+  "levels": {
+    "60": {
+      "tiles": 450,
+      "internal_horizontal": 435,
+      "internal_vertical": 420,
+      "dateline": 15,
+      "pole_padding": 60,
+      "padded_shaded": 15271910,
+      "unowned_nonzero_green": 5,
+      "shade_range": [
+        9,
+        247
+      ],
+      "classes": {
+        "vegetation": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "relief_types": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "wetlands": [
+          0,
+          1
+        ],
+        "settlements": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weather": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "ground": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lakes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ice": [
+          0,
+          1
+        ]
+      },
+      "countries": 217,
+      "padded_pixels": 235879200
+    },
+    "240": {
+      "tiles": 7200,
+      "internal_horizontal": 7140,
+      "internal_vertical": 7080,
+      "dateline": 60,
+      "pole_padding": 240,
+      "padded_shaded": 248125397,
+      "unowned_nonzero_green": 21,
+      "shade_range": [
+        1,
+        255
+      ],
+      "classes": {
+        "vegetation": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "relief_types": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "wetlands": [
+          0,
+          1
+        ],
+        "settlements": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weather": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "ground": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lakes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ice": [
+          0,
+          1
+        ]
+      },
+      "countries": 217,
+      "padded_pixels": 3774067200
+    }
+  }
+}
