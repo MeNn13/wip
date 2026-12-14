@@ -1,0 +1,98 @@
+{
+  "unity": "6000.6.8f1",
+  "points": 3732,
+  "attribute_comparisons": 59712,
+  "exact_matches": 59703,
+  "mismatches_beyond_coordinate_precision": 0,
+  "boundary_ties": [
+    {
+      "point": 2501,
+      "layer": "relief",
+      "distance_upper_bound_m": 4.169644408251707e-06
+    },
+    {
+      "point": 2502,
+      "layer": "relief",
+      "distance_upper_bound_m": 1.713618857119588e-06
+    },
+    {
+      "point": 2502,
+      "layer": "sea",
+      "distance_upper_bound_m": 1.96445049397765e-06
+    },
+    {
+      "point": 3634,
+      "layer": "ice",
+      "distance_upper_bound_m": 4.346732445667096e-11
+    },
+    {
+      "point": 3635,
+      "layer": "ice",
+      "distance_upper_bound_m": 4.205046172700066e-11
+    },
+    {
+      "point": 3643,
+      "layer": "vegetation",
+      "distance_upper_bound_m": 1.3278027866624515e-10
+    },
+    {
+      "point": 3643,
+      "layer": "ground",
+      "distance_upper_bound_m": 1.3278027866624515e-10
+    },
+    {
+      "point": 3644,
+      "layer": "vegetation",
+      "distance_upper_bound_m": 8.40671886271044e-10
+    },
+    {
+      "point": 3644,
+      "layer": "ground",
+      "distance_upper_bound_m": 8.40671886271044e-10
+    }
+  ],
+  "storage_bytes": 135589177,
+  "largest_file_bytes": 61670420,
+  "nearest_boundaries": [
+    {
+      "layer": "settlement",
+      "lon": 2.3522,
+      "lat": 48.8566,
+      "csharp_km": 4.6182,
+      "gpkgs_km": 4.6182004903130425,
+      "difference_metres": 0.0004903130426114899
+    },
+    {
+      "layer": "sea",
+      "lon": 29.03,
+      "lat": 41.1,
+      "csharp_km": 2.88251,
+      "gpkgs_km": 2.882508267859359,
+      "difference_metres": 0.0017321406406978213
+    },
+    {
+      "layer": "relief",
+      "lon": 11,
+      "lat": 47.5,
+      "csharp_km": 6.49751,
+      "gpkgs_km": 6.4975147741702965,
+      "difference_metres": 0.004774170296428792
+    },
+    {
+      "layer": "weather",
+      "lon": 0,
+      "lat": 0,
+      "csharp_km": 182.76924,
+      "gpkgs_km": 182.7692371034886,
+      "difference_metres": 0.0028965114040602202
+    },
+    {
+      "layer": "sea",
+      "lon": 179.8,
+      "lat": 66.0,
+      "csharp_km": 37.90825,
+      "gpkgs_km": 37.90824580283155,
+      "difference_metres": 0.004197168451014477
+    }
+  ]
+}

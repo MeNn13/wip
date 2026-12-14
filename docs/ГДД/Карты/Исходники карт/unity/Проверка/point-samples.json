@@ -1,0 +1,14 @@
+{
+  "samples": 30600,
+  "mismatches": {
+    "countries": [],
+    "relief_types": [],
+    "vegetation": [],
+    "lakes": [],
+    "ground": [],
+    "weather": [],
+    "ice": [],
+    "wetlands": [],
+    "settlements": []
+  }
+}
