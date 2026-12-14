@@ -3,6 +3,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Warfront.Maps;
 
 public static class EarthMapSetup
 {
@@ -53,6 +54,7 @@ public static class EarthMapSetup
                 var collider = (MeshCollider)cameraSettings.FindProperty("globe").objectReferenceValue;
                 var globe = collider.gameObject;
                 var camera = orbit.GetComponent<Camera>();
+                Component<MapLifetimeScope>(camera.gameObject);
                 if (globe.GetComponent<MeshFilter>().sharedMesh.vertexCount != 1441 * 721)
                     throw new InvalidOperationException("Неверная сетка глобуса в " + name);
                 cameraSettings.FindProperty("minimumAltitudeInRadii").floatValue = .031f;

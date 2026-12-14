@@ -26,15 +26,25 @@
 | build_labels.py, EarthGazetteer.bytes | Названия стран, городов и деревень. Подписи помещаются с учётом видимой части геоида и соседних надписей. Для названий без русской записи берётся доступная исходная форма. |
 | export_query.py, StreamingAssets/Warfront/Regions | Сжатый векторный индекс десяти покрытий с координатами до 0,0000001°. Хранит исходные области для запросов без зависимости от масштаба камеры. |
 
-Для картографических слоёв используются [компоненты Cartography](<../../../../../Assets/_Game/Art/Earth/Cartography>). Земля построена на сетке Earth.earthgrid с моделью EGM96 и эллипсоидом WGS84, 1 440 × 720 ячеек. Вертикальный масштаб высот равен 1. Визуальный рельеф различается по оттенку и отмывке. Равнины без отмывки.
+Для картографических слоёв используются [компоненты WorldMap](<../../../../../Assets/_Game/_Scripts/Features/WorldMap>). Земля построена на сетке Earth.earthgrid с моделью EGM96 и эллипсоидом WGS84, 1 440 × 720 ячеек. Вертикальный масштаб высот равен 1. Визуальный рельеф различается по оттенку и отмывке. Равнины без отмывки.
 
 ## Запросы к данным
 
+В сцене с подключённым экспортом `MapLifetimeScope` регистрирует `IMapQuery` из `Warfront.Maps`. Получайте контракт через конструктор сервиса или метод с атрибутом `[Inject]` у компонента. Для редких запросов можно использовать `Lazy<IMapQuery>`. Пример метода сервиса с внедрённой зависимостью приведён ниже.
+
 ```csharp
-var map = new EarthMapQuery();
-var area = map.Sample(longitude, latitude);
-bool found = map.TryNearestBoundary(EarthMapLayer.Vegetation,
-    longitude, latitude, 5.0, out EarthMapBoundary edge);
+public sealed class RegionInfo
+{
+    private readonly Warfront.Maps.IMapQuery map;
+
+    public RegionInfo(Warfront.Maps.IMapQuery map) => this.map = map;
+
+    public EarthMapSample Read(double longitude, double latitude)
+        => map.Sample(longitude, latitude);
+
+    public bool TryFindEdge(double longitude, double latitude, out EarthMapBoundary edge)
+        => map.TryNearestBoundary(EarthMapLayer.Vegetation, longitude, latitude, 5.0, out edge);
+}
 ```
 
 Сначала передаётся долгота, затем широта, обе в градусах. Радиус поиска и расстояние до границы задаются в километрах. Для серии запросов используйте один экземпляр с кэшем. Привязка проверяет смену класса по обе стороны от линии и отбрасывает технические швы. Процедура ищет границу и выдаёт координаты, интерфейс рисования приказов сюда не входит.

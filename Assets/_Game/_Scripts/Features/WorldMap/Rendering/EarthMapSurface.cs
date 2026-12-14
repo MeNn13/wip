@@ -4,13 +4,18 @@ using System.IO;
 using System.IO.Compression;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.InputSystem;
-
+using VContainer;
+using Warfront.Core.Input;
 
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(100)]
 public sealed class EarthMapSurface : MonoBehaviour
 {
+    private IMapInput input;
+
+    [Inject]
+    public void Construct(IMapInput mapInput) => input = mapInput;
+
     private const int PageSize = 720;
     private const int Border = 2;
     private const int TileSize = PageSize + 2 * Border;
@@ -123,15 +128,8 @@ public sealed class EarthMapSurface : MonoBehaviour
 
     private void LateUpdate()
     {
-        var keys = Keyboard.current;
-        if (keys != null)
-        {
-            if (keys.digit1Key.wasPressedThisFrame) mapMode = 0;
-            if (keys.digit2Key.wasPressedThisFrame) mapMode = 1;
-            if (keys.digit3Key.wasPressedThisFrame) mapMode = 2;
-            if (keys.digit4Key.wasPressedThisFrame) mapMode = 3;
-            if (keys.tKey.wasPressedThisFrame) showSymbols = !showSymbols;
-        }
+        mapMode = input.RequestedMode ?? mapMode;
+        if (input.ToggleSymbols) showSymbols = !showSymbols;
         ApplySurface();
     }
 

@@ -1,3 +1,4 @@
+using Warfront.Maps;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -67,7 +68,7 @@ public sealed class EarthMapSample
 }
 
 /// <summary>Читает тайлы полигонов Warfront на ПК. Координаты — WGS84, долгота периодична.</summary>
-public sealed class EarthMapQuery
+public sealed class EarthMapQuery : IMapQuery
 {
     const int Columns = 120, Rows = 60, LayerCount = 10, Precision = 10000000;
     const int TileDegrees = 3, TileUnits = TileDegrees * Precision;

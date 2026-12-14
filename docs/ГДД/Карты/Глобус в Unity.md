@@ -1,6 +1,6 @@
 # Глобус Warfront в Unity
 
-[Задача №7](https://github.com/MeNn13/wip/issues/7) · [Инструменты экспорта](<Исходники карт/unity/README.md>) · [Код Unity](<../../../Assets/_Game/Art/Earth/Cartography>)
+[Задача №7](https://github.com/MeNn13/wip/issues/7) · [Инструменты экспорта](<Исходники карт/unity/README.md>) · [Код Unity](<../../../Assets/_Game/_Scripts/Features/WorldMap>)
 
 Проверки относятся к локальному комплекту от 12 декабря 2026 года. В публичной ветке находятся код, инструменты экспорта и результаты проверок. Геоданные, производные тайлы, кадры и сборка Windows остаются локальными.
 

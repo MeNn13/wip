@@ -76,7 +76,7 @@ public sealed class EarthGridImporter : ScriptedImporter
             double sinLatitude = Math.Sin(latitude);
             bool atPole = y == 0 || y == rows;
             double cosLatitude = atPole ? 0.0 : Math.Cos(latitude);
-            // Prime vertical radius of curvature, in units of the WGS84 equatorial radius.
+            // Радиус кривизны первого вертикала в единицах экваториального радиуса WGS84.
             double n = 1.0 / Math.Sqrt(1.0 - EccentricitySquared * sinLatitude * sinLatitude);
 
             for (int x = 0; x <= columns; x++)
@@ -99,7 +99,7 @@ public sealed class EarthGridImporter : ScriptedImporter
             }
         }
 
-        // Central differences cross the date line, so its two UV vertices share one normal.
+        // При расчёте нормалей учитываем соседей по обе стороны меридиана 180°.
         for (int y = 0; y <= rows; y++)
         {
             int row = y * stride;
@@ -185,8 +185,7 @@ public sealed class EarthGridImporter : ScriptedImporter
             return new Grid(width, height, samples);
         }
 
-        // Tent filter over a mesh cell. The wider footprint of the overview grid
-        // suppresses terrain frequencies that its triangles cannot represent.
+        // Треугольный фильтр подавляет детали мельче ячейки обзорной сетки.
         public double SampleFootprint(double u, double v, int columns, int rows)
         {
             double halfU = 0.5 / columns;

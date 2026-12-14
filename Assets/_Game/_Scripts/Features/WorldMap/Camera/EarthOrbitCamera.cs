@@ -1,5 +1,6 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using VContainer;
+using Warfront.Core.Input;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Camera))]
@@ -9,6 +10,12 @@ public sealed class EarthOrbitCamera : MonoBehaviour
     [SerializeField, Min(0.01f)] private float minimumAltitudeInRadii = 0.065f;
     [SerializeField, Min(0.1f)] private float maximumAltitudeInRadii = 3.5f;
     [SerializeField, Range(0.01f, 0.5f)] private float zoomFractionPerNotch = 0.18f;
+
+    public MeshCollider Globe => globe;
+    private IMapInput input;
+
+    [Inject]
+    public void Construct(IMapInput mapInput) => input = mapInput;
 
     private const float LatitudeLimit = 89f;
     private Camera view;
@@ -33,7 +40,7 @@ public sealed class EarthOrbitCamera : MonoBehaviour
             return;
         }
 
-        // The highest mountain can lie between the axes of the mesh bounds.
+        // Максимальный радиус может приходиться на вершину вне осей ограничивающего объёма.
         Mesh mesh = globe.sharedMesh;
         Vector3 scale = globe.transform.lossyScale;
         float radiusSquared = 0f;
@@ -62,40 +69,36 @@ public sealed class EarthOrbitCamera : MonoBehaviour
 
     private void LateUpdate()
     {
-        Mouse mouse = Mouse.current;
         Vector2 movement = Vector2.zero;
-        if (mouse != null)
+        Vector2 pointer = input.Pointer;
+        bool insideView = view.pixelRect.Contains(pointer);
+        bool pressed = input.DragHeld;
+        if (!pressed)
+            dragging = false;
+        if (insideView && !dragging && input.DragStarted)
         {
-            Vector2 pointer = mouse.position.ReadValue();
-            bool insideView = view.pixelRect.Contains(pointer);
-            bool pressed = mouse.leftButton.isPressed || mouse.middleButton.isPressed;
-            if (!pressed)
-                dragging = false;
-            if (insideView && !dragging && (mouse.leftButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame))
-            {
-                dragging = pressed;
-                previousPointer = pointer;
+            dragging = pressed;
+            previousPointer = pointer;
+            hasZoomAnchor = false;
+        }
+        if (dragging)
+        {
+            movement = pointer - previousPointer;
+            previousPointer = pointer;
+        }
+
+        float wheel = input.Zoom;
+        if (insideView && wheel != 0f)
+        {
+            bool scrollIn = wheel > 0f;
+            if (scrollIn && !dragging)
+                PickZoomAnchor(pointer);
+            else
                 hasZoomAnchor = false;
-            }
-            if (dragging)
-            {
-                movement = pointer - previousPointer;
-                previousPointer = pointer;
-            }
 
-            float wheel = mouse.scroll.ReadValue().y;
-            if (insideView && wheel != 0f)
-            {
-                bool scrollIn = wheel > 0f;
-                if (scrollIn && !dragging)
-                    PickZoomAnchor(pointer);
-                else
-                    hasZoomAnchor = false;
-
-                // On reversal, start from the visible altitude instead of finishing the previous zoom.
-                float fromAltitude = scrollIn ? Mathf.Min(altitude, targetAltitude) : Mathf.Max(altitude, targetAltitude);
-                targetAltitude = ClampAltitude(fromAltitude * Mathf.Pow(1f - zoomFractionPerNotch, wheel));
-            }
+            // При смене направления начинаем от текущей высоты.
+            float fromAltitude = scrollIn ? Mathf.Min(altitude, targetAltitude) : Mathf.Max(altitude, targetAltitude);
+            targetAltitude = ClampAltitude(fromAltitude * Mathf.Pow(1f - zoomFractionPerNotch, wheel));
         }
 
         bool zoomingIn = targetAltitude < altitude;
@@ -105,7 +108,7 @@ public sealed class EarthOrbitCamera : MonoBehaviour
 
         if (dragging && movement != Vector2.zero)
         {
-            // Use the map scale at the centre of the view for the entire drag, including past the limb.
+            // Перемещение сохраняет масштаб центра кадра даже за краем диска.
             float degreesPerPixel = 2f * Mathf.Tan(view.fieldOfView * 0.5f * Mathf.Deg2Rad)
                 * altitude / (surfaceRadius * Mathf.Max(1, view.pixelHeight)) * Mathf.Rad2Deg;
             float parallel = Mathf.Max(0.15f, Mathf.Cos(pitch * Mathf.Deg2Rad));
@@ -130,7 +133,7 @@ public sealed class EarthOrbitCamera : MonoBehaviour
 
     private bool AlignZoomAnchor()
     {
-        // Keep the landmark under the wheel cursor as the camera distance changes.
+        // Удерживаем точку карты под курсором при приближении.
         Vector3 ray = transform.InverseTransformDirection(view.ScreenPointToRay(zoomPixel).direction);
         float distance = surfaceRadius + altitude;
         float discriminant = zoomAnchor.sqrMagnitude - distance * distance * (ray.x * ray.x + ray.y * ray.y);
@@ -138,7 +141,7 @@ public sealed class EarthOrbitCamera : MonoBehaviour
             return false;
         Vector3 hit = Vector3.back * distance + ray * (distance * ray.z - Mathf.Sqrt(discriminant));
 
-        // Pitch sets the landmark's north coordinate. Yaw then matches its longitude without introducing roll.
+        // Сначала совмещаем широту, затем долготу без крена камеры.
         float meridianRadius = Mathf.Sqrt(hit.y * hit.y + hit.z * hit.z);
         float horizontalSquared = zoomAnchor.x * zoomAnchor.x + zoomAnchor.z * zoomAnchor.z;
         if (meridianRadius < Mathf.Abs(zoomAnchor.y) || horizontalSquared < zoomAnchor.sqrMagnitude * 0.00000001f)
@@ -148,7 +151,7 @@ public sealed class EarthOrbitCamera : MonoBehaviour
         float anchorBearing = Mathf.Atan2(zoomAnchor.x, zoomAnchor.z) * Mathf.Rad2Deg;
         Vector2 first = AnchorAngles(hit, angle - phase, anchorBearing);
         Vector2 second = AnchorAngles(hit, 180f - angle - phase, anchorBearing);
-        // Near a pole both solutions can have the same pitch but face opposite meridians.
+        // Возле полюса одинаковый наклон возможен на противоположных меридианах.
         Quaternion current = Quaternion.Euler(pitch, yaw, 0f);
         float firstTurn = Quaternion.Angle(current, Quaternion.Euler(first.x, first.y, 0f));
         float secondTurn = Quaternion.Angle(current, Quaternion.Euler(second.x, second.y, 0f));

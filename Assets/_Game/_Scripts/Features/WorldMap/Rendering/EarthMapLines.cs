@@ -1,3 +1,4 @@
+using Warfront.Maps;
 using System;
 using System.IO;
 using Unity.Collections;
@@ -5,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 [ExecuteAlways, DisallowMultipleComponent, RequireComponent(typeof(MeshFilter))]
-public sealed class EarthMapLines : MonoBehaviour
+public sealed class EarthMapLines : MonoBehaviour, IMapGrid
 {
     public TextAsset data;
     public Material lineMaterial;

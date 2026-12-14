@@ -1,3 +1,4 @@
+using Warfront.Maps;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,8 +9,9 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(500)]
 [RequireComponent(typeof(Camera))]
-public sealed class EarthMapLabels : MonoBehaviour
+public sealed class EarthMapLabels : MonoBehaviour, IMapLabels
 {
+    public bool Visible { get => enabled; set => enabled = value; }
     public Transform globe;
     public TextAsset gazetteer;
 

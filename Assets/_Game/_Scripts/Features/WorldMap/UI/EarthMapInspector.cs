@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using VContainer;
+using Warfront.Core.Input;
+using Warfront.Maps;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Camera))]
@@ -11,25 +13,30 @@ public sealed class EarthMapInspector : MonoBehaviour
     public MeshCollider globe;
 
     private Camera view;
-    private EarthMapQuery query;
+    private IMapInput input;
+    private Lazy<IMapQuery> query;
     private Canvas panel;
     private RectTransform card;
     private Font serif, sans;
     private Text title, caption, body;
-    private EarthMapLines lines;
-    private EarthMapLabels labels;
+    private IMapGrid lines;
+    private IMapLabels labels;
     private Vector2 last;
     private Matrix4x4 lastProjection;
     private bool help;
     private bool failed;
     private bool guideVisible;
 
-    private void OnEnable()
+    [Inject]
+    public void Construct(IMapInput mapInput, Lazy<IMapQuery> mapQuery, IMapGrid grid, IMapLabels mapLabels)
     {
-        view = GetComponent<Camera>();
-        labels = GetComponent<EarthMapLabels>();
-        if (globe) lines = globe.GetComponent<EarthMapLines>();
+        input = mapInput;
+        query = mapQuery;
+        lines = grid;
+        labels = mapLabels;
     }
+
+    private void OnEnable() => view = GetComponent<Camera>();
 
     private void OnDisable()
     {
@@ -40,37 +47,31 @@ public sealed class EarthMapInspector : MonoBehaviour
         }
         if (serif) Destroy(serif);
         if (sans) Destroy(sans);
-        query = null;
         help = failed = guideVisible = false;
     }
 
     private void LateUpdate()
     {
-        var keyboard = Keyboard.current;
-        if (keyboard != null)
+        if (input.ToggleLabels) labels.Visible = !labels.Visible;
+        if (input.ToggleGuide)
         {
-            if (keyboard.lKey.wasPressedThisFrame && labels) labels.enabled = !labels.enabled;
-            if (keyboard.f1Key.wasPressedThisFrame)
-            {
-                help = !help;
-                if (help) ShowGuide();
-                else if (panel) panel.enabled = false;
-            }
-            if (keyboard.escapeKey.wasPressedThisFrame) help = false;
+            help = !help;
+            if (help) ShowGuide();
+            else if (panel) panel.enabled = false;
         }
-        var mouse = Mouse.current;
+        if (input.Cancel) help = false;
         if (help) return;
         if (guideVisible)
         {
             panel.enabled = false;
             guideVisible = false;
         }
-        if (mouse == null || !mouse.rightButton.isPressed)
+        if (!input.InspectHeld)
         {
             if (panel) panel.enabled = false;
             return;
         }
-        Vector2 cursor = mouse.position.ReadValue();
+        Vector2 cursor = input.Pointer;
         Matrix4x4 projection = view.projectionMatrix * view.worldToCameraMatrix;
         if (panel && panel.enabled && (cursor - last).sqrMagnitude < 1f && projection == lastProjection) return;
         lastProjection = projection;
@@ -84,13 +85,12 @@ public sealed class EarthMapInspector : MonoBehaviour
         Ray ray = view.ScreenPointToRay(cursor);
         if (!globe.Raycast(ray, out RaycastHit hit, Mathf.Infinity)) return false;
         Vector2 uv = hit.textureCoord;
-        if (lines && lines.Grid != null) Refine(ray, lines.Grid, ref uv);
+        if (lines.Grid != null) Refine(ray, lines.Grid, ref uv);
         double lon = uv.x * 360.0 - 180.0;
         double lat = uv.y * 180.0 - 90.0;
         try
         {
-            query ??= new EarthMapQuery();
-            var sample = query.Sample(lon, lat);
+            var sample = query.Value.Sample(lon, lat);
             Show($"{Math.Abs(lat):0.000}° {(lat >= 0 ? "с. ш." : "ю. ш.")}     {Math.Abs(lon):0.000}° {(lon >= 0 ? "в. д." : "з. д.")}",
                 sample.Title, sample.Description, 440f);
             return true;
