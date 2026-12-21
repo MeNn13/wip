@@ -1,0 +1,17 @@
+{
+  "palette_countries": 218,
+  "pixels": 25920000,
+  "errors": {
+    "countries": 0,
+    "relief_types": 0,
+    "vegetation": 0,
+    "wetlands": 0,
+    "settlements": 0,
+    "weather": 0,
+    "ground": 0,
+    "ice": 0,
+    "lakes": 0,
+    "shade": 0
+  },
+  "shade_pixels": 1589883
+}

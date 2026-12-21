@@ -112,3 +112,22 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Локальные растры QGIS: разрешение на распространение не подразумевается.
+[Aa]ssets/_Game/Art/Earth/LocalQgis/
+[Aa]ssets/_Game/Art/Earth/LocalQgis.meta
+[Aa]ssets/_Game/Levels/Scenes/Earth.Qgis.local.unity*
+/LocalQgisExports/
+/MapPort*.log
+/MapPortCompile.rsp
+/MapPortCompile.dll
+
+# Локальный экспорт карты для Unity
+/Assets/StreamingAssets/Warfront/
+/Assets/StreamingAssets/Warfront.meta
+/Assets/_Game/Art/Earth/Cartography/MapOverview.png*
+/Assets/_Game/Art/Earth/Cartography/MapPalette.png*
+/Assets/_Game/Art/Earth/Cartography/EarthGazetteer.bytes*
+/Assets/_Game/Art/Earth/Cartography/EarthMapLines.bytes*
+/Assets/_Game/Art/Earth/Cartography/EarthCartography.mat*
+/Assets/_Game/Art/Earth/Cartography/EarthMapLines.mat*

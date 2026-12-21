@@ -1,0 +1,37 @@
+WARFRONT — ИСТОЧНИКИ МИРОВОЙ КАРТЫ
+Снимок проекта QGIS «Берег на глобусе», 12 декабря 2026 года
+
+Страны и границы 1930 года
+J. S. Bennett, E. Mutch, A. Tollefson и соавторы, Seshat Global History Databank. Использована Cliopatria v0.2.1, CC BY 4.0, и политическая основа Natural Earth 1:10 млн (общественное достояние). Warfront уточнил и сгладил границы, привязал их к игровой суше, сгруппировал часть владений и добавил русские подписи. В проекте 217 государств и владений, отдельно Антарктида. Атрибуция относится также к производным контурам, заливке стран и экспортированным текстурам.
+Выпуск — https://github.com/Seshat-Global-History-Databank/cliopatria/releases/tag/v0.2.1
+Лицензия выпуска — https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/v0.2.1/LICENSE.md
+Natural Earth — https://www.naturalearthdata.com/about/terms-of-use/
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Транспорт и выпуск игры
+• Архивные железные дороги — Bárbara Polo Martín, NAKALA. В исходнике 33 097 записей railways. Из них 25 380 восходят к пяти наборам с лицензией CC BY-NC 4.0. Срезы для Азии, Европы, Южной Америки и Австралии относятся к периоду 1920–1940, африканский — к 1940–1960. В таблице отмечены годы 1940 и 1960. Для 2 506 африканских записей дополнительно указан VMap0 public domain. Карточка переработанного африканского набора указывает CC BY-NC 4.0. Для коммерческого выпуска с этими линиями нужно отдельно подтвердить права либо заменить или исключить данные NAKALA из экспортируемой геометрии и её изображений. У остальных записей собственные отметки в поле license.
+Пять наборов в порядке перечисления — https://doi.org/10.34847/nkl.d2ae5vko | https://doi.org/10.34847/nkl.6296qx69 | https://doi.org/10.34847/nkl.6528mv9m | https://doi.org/10.34847/nkl.07a044f6 | https://doi.org/10.34847/nkl.7c2dz8n5
+Условия — https://creativecommons.org/licenses/by-nc/4.0/
+
+• Основные автодороги — © OpenStreetMap contributors, ODbL 1.0. Мировой обзор Protomaps от 27.11.2026 и выгрузка Geofabrik для Крыма от 28.11.2026. Маршруты отобраны и подогнаны к берегам и поселениям. При публикации карты укажите авторство OSM и ссылку на лицензию. При распространении производной базы действуют положения ODbL о распространении на тех же условиях.
+https://www.openstreetmap.org/copyright | https://opendatacommons.org/licenses/odbl/1-0/
+
+• Исторические автодороги — T. Kramm и соавторы, Historical road network of Kenya v1.2, CC BY 4.0, листы по 1960 год включительно. Участники OpenHistoricalMap предоставили датированные объекты, по умолчанию CC0, исключения указаны у отдельных объектов. https://doi.org/10.5880/TRR228DB.37 | https://www.openhistoricalmap.org/copyright
+• Для оцифровок дорог Монголии и Тувы (S. Powell и F. Navarro, карта OSS 1943 года, 82 участка) и Золотого Берега (Survey Headquarters Accra, апрель 1937 года, цифровая публикация A. Moradi, 270 участков) в проверенных описаниях проекта отдельная лицензия не указана. Для публичной поставки этих материалов условия следует уточнить у держателей цифровых коллекций. https://geodata.lib.utexas.edu/catalog/berkeley-s71m5v/metadata | https://alexandermoradi.org/resources/
+
+Физическая карта, поселения и погода
+• Основной берег и речная сеть взяты из игровых provinces.bmp и rivers.bmp. Открытая лицензия на эти исходные растры в описании проекта не указана. Арктику и Антарктиду дополнили по GSHHG (Paul Wessel, Walter H. F. Smith, GNU LGPL), контуры обобщили и сгладили. https://www.soest.hawaii.edu/pwessel/gshhg/
+• Рельеф и отмывка — GMT Earth Relief 30″ на основе SRTM15+ v2.7 (Tozer и соавторы). Региональные высоты — Mapzen / Tilezen Terrain Tiles, лицензии и атрибуция зависят от источника тайла. https://www.generic-mapping-tools.org/remote-datasets/earth-relief.html | https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+• Русла уточнили по HydroRIVERS v1.0 (B. Lehner, G. Grill, 2013) и Natural Earth. Обязательное уведомление HydroSHEDS приведено ниже. Озёра отобраны и обработаны по HydroLAKES v1 (M. L. Messager и соавторы, 2016, CC BY 4.0), с историческими поправками для Арала и Чада. https://www.hydrosheds.org/products/hydrorivers | https://www.hydrosheds.org/products/hydrolakes
+• Растительность — HILDA+ v2 (K. Winkler и соавторы, CC BY 4.0), срез 1960 года, MODIS MCD12Q1.061, биомы и местные уточнения проекта. Покров обобщён для игровой карты. https://doi.org/10.1594/PANGAEA.974335 | https://doi.org/10.5067/MODIS/MCD12Q1.061
+• Поселения — GeoNames (CC BY 4.0) и European Commission, JRC, Global Human Settlement Layer, GHS-BUILT-S и GHS-SMOD R2023A (CC BY 4.0). Для приближённых контуров использован срез 1975 года. Названия и контуры отобраны и привязаны к игровой суше. https://www.geonames.org/export/ | https://human-settlement.emergency.copernicus.eu/GHSLhowToCite.php
+• Грунт, болота и лёд — географические данные WPS, UCAR, soiltype_top_5m и landuse_5m (USGS). Погода — оценочные игровые классы по данным NOAA/CIRES/DOE Twentieth Century Reanalysis v3, предоставленным NOAA Physical Sciences Laboratory, Boulder, Colorado, USA. Показаны условия за 1 января 1930 года. https://www2.mmm.ucar.edu/wrf/site/geog_data.html | https://psl.noaa.gov/data/gridded/data.20thC_ReanV3.html
+
+Подробные описания в исходном проекте
+docs/ГДД/Карты/Мировая карта QGIS/Глобус/Описание.md
+docs/ГДД/Карты/Исходники карт/README.md
+docs/ГДД/Карты/Исходники карт/relief/README.md
+docs/ГДД/Карты/Исходники карт/Проверка мировой растительности.md
+
+Уведомление HydroSHEDS v1
+This product Warfront incorporates data from the HydroSHEDS version 1 database which is © World Wildlife Fund, Inc. (2006-2022) and has been used herein under license. WWF has not evaluated the data as altered and incorporated within Warfront, and therefore gives no warranty regarding its accuracy, completeness, currency or suitability for any particular purpose. Portions of the HydroSHEDS v1 database incorporate data which are the intellectual property rights of © USGS (2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), UNEP-WCMC (1993), WWF (2004), Commonwealth of Australia (2007), and Her Royal Majesty and the British Crown and are used under license. The HydroSHEDS v1 database and more information are available at https://www.hydrosheds.org.
